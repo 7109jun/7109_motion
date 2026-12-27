@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7109_motion 다운로드</title>
+<meta name="description" content="Windows용 모션 그래픽·영상 편집기 7109_motion">
+<style>
+:root { --ink:#1c2230; --soft:#5a6375; --line:#dde1ea; --accent:#2457d6; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif; color:var(--ink); background:#fbfbfd; line-height:1.65; }
+main { max-width:920px; margin:0 auto; padding:56px 20px 80px; }
+h1 { font-size:2.4rem; margin:0 0 4px; }
+h2 { font-size:1.25rem; margin:48px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+p.lead { color:var(--soft); margin:0 0 28px; font-size:1.1rem; }
+.button { display:inline-block; background:var(--accent); color:#fff; padding:13px 26px; border-radius:8px; text-decoration:none; font-weight:600; }
+.button[aria-disabled="true"] { background:#aab2c3; cursor:default; }
+.meta { color:var(--soft); font-size:.92rem; margin-top:8px; }
+img { width:100%; border:1px solid var(--line); border-radius:8px; margin-top:32px; }
+ul { padding-left:1.2em; }
+a { color:var(--accent); }
+footer { margin-top:56px; color:var(--soft); font-size:.88rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7109_motion</h1>
+  <p class="lead">Windows용 모션 그래픽·영상 편집기</p>
+
+  <a class="button" id="download" aria-disabled="true">설치 파일 확인 중…</a>
+  <div class="meta" id="meta">Windows 10/11 (64비트)</div>
+
+  <img src="screenshot.png" alt="7109_motion 편집 화면: 미리보기, 타임라인, 속성 패널">
+
+  <h2>할 수 있는 것</h2>
+  <ul>
+    <li>키프레임과 그래프 에디터(값·속도), 레이어 부모 연결</li>
+    <li>벡터 도형과 펜 툴, 마스크, 그라디언트</li>
+    <li>3D 레이어, 2D·3D 카메라, 조명과 그림자, 모션 블러</li>
+    <li>내장 효과 150개, C/C++ 플러그인과 효과 스크립트</li>
+    <li>영상·이미지·오디오 가져오기, 프레임 보간, 동영상 내보내기</li>
+    <li>한국어와 영어 화면</li>
+  </ul>
+
+  <h2>설치</h2>
+  <ul>
+    <li>내려받은 <b>7109_motion-Setup.exe</b>를 실행합니다. 관리자 암호 없이 현재 사용자에게 설치됩니다.</li>
+    <li>설치 파일에 코드 서명이 없어 Windows가 "PC를 보호했습니다" 창을 띄울 수 있습니다. 이 페이지에서 받은 파일이 맞으면 "추가 정보" → "실행"을 누르세요.</li>
+    <li>파일이 온전한지 확인하려면 <span id="sums">릴리스의 SHA256.txt</span> 값과 비교하세요.</li>
+  </ul>
+
+  <h2>알아 둘 것</h2>
+  <ul>
+    <li>아직 개발 중인 버전입니다. 중요한 작업은 따로 저장해 두세요.</li>
+    <li>문제가 있으면 <a href="https://github.com/7109jun/7109_motion/issues">Issues</a>에 남겨 주세요.</li>
+  </ul>
+
+  <footer>
+    <b>함께 배포되는 구성 요소</b><br>
+    Qt 6.7.3 (LGPL v3, 동적 연결 · <a href="https://download.qt.io/archive/qt/6.7/6.7.3/">소스</a>),
+    FFmpeg (LGPL 빌드, 동적 연결 · <a href="https://ffmpeg.org/download.html">소스</a> · <a href="https://github.com/BtbN/FFmpeg-Builds">빌드</a>),
+    nlohmann/json (MIT). 라이선스 전문은 설치 폴더의 <code>licenses</code>에 있습니다.
+  </footer>
+</main>
+<script>
+// Enable the button only when a release with the installer really exists.
+const button = document.getElementById('download'), meta = document.getElementById('meta');
+function none() { button.textContent = '설치 파일 준비 중'; }
+fetch('https://api.github.com/repos/7109jun/7109_motion/releases/latest')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(release => {
+    const file = release.assets.find(a => a.name === '7109_motion-Setup.exe');
+    if (!file) return none();
+    button.href = file.browser_download_url;
+    button.removeAttribute('aria-disabled');
+    button.textContent = 'Windows용 내려받기';
+    meta.textContent = `${release.tag_name} · ${(file.size / 1048576).toFixed(0)} MB · Windows 10/11 (64비트)`;
+    const sums = release.assets.find(a => a.name === 'SHA256.txt');
+    if (sums) document.getElementById('sums').innerHTML = `<a href="${encodeURI(sums.browser_download_url)}">SHA256.txt</a>`;
+  })
+  .catch(none);
+</script>
+</body>
+</html>
