@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7109_motion 다운로드</title>
-<meta name="description" content="Windows용 모션 그래픽·영상 편집기 7109_motion">
+<meta name="description" content="Windows, Linux, macOS용 모션 그래픽·영상 편집기 7109_motion">
 <style>
 :root {
   --concrete:#c7c9c2; --plate:#e6e7e1; --ink:#15171a; --soft:#474c52;
@@ -30,15 +30,20 @@ h1 { font-family:var(--display); font-stretch:condensed; font-weight:700; font-s
   line-height:.9; margin:0; letter-spacing:-.01em; white-space:nowrap; }
 .hero p { margin:18px 0 0; font-size:1.15rem; max-width:34ch; }
 .get { justify-self:stretch; }
+.os { display:grid; grid-template-columns:repeat(3,1fr); border:2px solid var(--ink); margin-bottom:12px; background:var(--plate); }
+.os button { font:inherit; font-weight:700; font-size:.92rem; padding:9px 2px; background:none; border:0; border-left:2px solid var(--ink); color:var(--ink); cursor:pointer; }
+.os button:first-child { border-left:0; }
+.os button[aria-selected="true"] { background:var(--ink); color:var(--signal); }
+.steps[hidden] { display:none; }
 .button { display:flex; justify-content:center; align-items:center; min-height:76px; background:var(--signal); color:var(--ink);
   font-weight:800; font-size:1.3rem; text-decoration:none; clip-path:var(--cut); transition:background .12s; }
 .button:hover { background:var(--ink); color:var(--signal); }
 .button:focus-visible { outline:none; background:var(--ink); color:var(--arc); }
-.spec { display:grid; grid-template-columns:repeat(3,1fr); margin:12px 0 0; border:2px solid var(--ink); background:var(--plate); }
+.spec { display:grid; grid-template-columns:auto auto 1fr; margin:12px 0 0; border:2px solid var(--ink); background:var(--plate); }
 .spec div { padding:8px 12px; border-left:2px solid var(--ink); }
 .spec div:first-child { border-left:0; }
 .spec dt { font-size:.78rem; color:var(--soft); }
-.spec dd { margin:0; white-space:nowrap; font-family:var(--display); font-size:1rem; font-weight:700; }
+.spec dd { margin:0; font-family:var(--display); font-size:1rem; font-weight:700; }
 
 .console { background:var(--ink); color:var(--plate); clip-path:var(--cut); padding:18px; }
 .stage { position:relative; height:190px; overflow:hidden; border:1px solid #3a4048; background:var(--steel); }
@@ -93,14 +98,19 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   <header class="hero">
     <div>
       <h1>7109_motion</h1>
-      <p>키프레임으로 움직임을 조립하는 Windows용 모션 그래픽·영상 편집기</p>
+      <p>키프레임으로 움직임을 조립하는 모션 그래픽·영상 편집기. Windows, Linux, macOS에서 씁니다.</p>
     </div>
     <div class="get">
-      <a class="button" href="download/7109_motion-Setup.exe" download>Windows용 내려받기</a>
+      <div class="os" role="tablist" aria-label="운영체제">
+        <button type="button" role="tab" data-os="win" aria-selected="true">Windows</button>
+        <button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button>
+        <button type="button" role="tab" data-os="mac" aria-selected="false">macOS</button>
+      </div>
+      <a class="button" id="get" href="download/7109_motion-Setup.exe" download>Windows용 내려받기</a>
       <dl class="spec">
         <div><dt>버전</dt><dd>v0.18.0</dd></div>
-        <div><dt>크기</dt><dd>77 MB</dd></div>
-        <div><dt>Windows (64비트)</dt><dd>10, 11</dd></div>
+        <div><dt>크기</dt><dd id="size">77 MB</dd></div>
+        <div><dt>지원</dt><dd id="req">10, 11 (64비트)</dd></div>
       </dl>
     </div>
   </header>
@@ -132,20 +142,32 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     <div><dt>작업 도구</dt><dd>명령 검색(Ctrl+P), 타임라인 폴더와 라벨 색, 자동 저장과 복구, AI 어시스턴트(본인의 Claude 또는 OpenAI 호환 API 키 필요), 한국어와 영어 화면</dd></div>
   </dl>
 
-  <h2>설치</h2>
-  <ol class="steps">
+  <h2 id="installTitle">Windows 설치</h2>
+  <ol class="steps" data-for="win">
     <li>내려받은 <b>7109_motion-Setup.exe</b>를 실행합니다.</li>
     <li>코드 서명이 없어 "PC를 보호했습니다" 창이 뜰 수 있습니다. 이 페이지에서 받은 파일이 맞으면 "추가 정보" → "실행"을 누릅니다.</li>
     <li>관리자 암호 없이 현재 사용자에게 설치됩니다.</li>
   </ol>
+  <ol class="steps" data-for="linux" hidden>
+    <li>파일을 받은 폴더에서 터미널을 엽니다.</li>
+    <li><code>sudo apt install ./7109-motion_0.18.0_amd64.deb</code>를 실행합니다.</li>
+    <li>앱 목록의 7109_motion 또는 <code>7109_motion</code> 명령으로 실행합니다.</li>
+  </ol>
+  <ol class="steps" data-for="mac" hidden>
+    <li>.dmg를 열고 7109_motion을 Applications로 끌어 놓습니다.</li>
+    <li>Apple 공증이 없어 처음 실행은 차단됩니다. 창을 닫습니다.</li>
+    <li>시스템 설정 → 개인정보 보호 및 보안에서 "그래도 열기"를 누릅니다.</li>
+  </ol>
   <div class="hash">
     <span>SHA-256</span>
-    <code id="sha">43836d484d1727967b5183c58ad64b31c6710519313afba2cbfa096095eadc54</code>
+    <code id="sha">6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d</code>
     <button type="button" id="copy">복사</button>
   </div>
 
   <h2>알아 둘 것</h2>
   <ul class="notes">
+    <li>Android판은 준비 중입니다.</li>
+    <li>Linux, macOS판은 자동 테스트로만 확인했습니다.</li>
     <li>초기 버전이라 오류가 있을 수 있습니다. 중요한 작업은 따로 저장해 두세요.</li>
     <li>내보낸 영상·GIF·PNG에는 오른쪽 아래에 작게 "7109 motion"이 들어갑니다. 설정에서 끌 수 있습니다.</li>
     <li>AI 어시스턴트를 쓰면 입력한 내용, 레이어 이름과 글자가 선택한 API 제공자에게 전송되며 요금이 청구될 수 있습니다.</li>
@@ -156,7 +178,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     <b>함께 배포되는 구성 요소</b><br>
     Qt 6.7.3 (LGPL v3, 동적 연결, <a href="https://download.qt.io/archive/qt/6.7/6.7.3/">소스</a>),
     FFmpeg (LGPL 빌드, 동적 연결, <a href="https://ffmpeg.org/download.html">소스</a>, <a href="https://github.com/BtbN/FFmpeg-Builds">빌드</a>),
-    nlohmann/json (MIT). 라이선스 전문은 설치 폴더의 <code>licenses</code>에 있습니다.
+    nlohmann/json (MIT). 라이선스 전문은 앱에 포함된 <code>licenses</code>에 있습니다. macOS판에는 libvpx와 Opus(BSD)가 들어갑니다.
   </footer>
 </main>
 <script>
@@ -195,6 +217,22 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     try { await navigator.clipboard.writeText($('sha').textContent); $('copy').textContent = '복사됨'; }
     catch { getSelection().selectAllChildren($('sha')); }
   };
+  const builds = {
+    win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d'},
+    linux: {name:'Linux', file:'7109-motion_0.18.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'67 MB', sha:'00d269f3961cf68d6b29a1b22c6f97867836c0e1d91baec9347a4e63c7fa7fe3'},
+    mac: {name:'macOS', file:'7109_motion-0.18.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'c999b759ffc69d65608f331d3ae83a9692ab102bbf1e1b486980d1423febfa3d'}
+  };
+  function choose(os) {
+    const b = builds[os];
+    document.querySelectorAll('.os button').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
+    document.querySelectorAll('.steps').forEach(l => l.hidden = l.dataset.for !== os);
+    $('get').href = 'download/' + b.file; $('get').textContent = b.name + '용 내려받기';
+    $('size').textContent = b.size; $('req').textContent = b.req; $('sha').textContent = b.sha;
+    $('installTitle').textContent = b.name + ' 설치'; $('copy').textContent = '복사';
+  }
+  document.querySelectorAll('.os button').forEach(t => t.onclick = () => choose(t.dataset.os));
+  const ua = navigator.userAgent;
+  choose(/Android/.test(ua) ? 'win' : /Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : 'win');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { time.value = 40; draw(); }
   else { draw(); start(); }
 })();
