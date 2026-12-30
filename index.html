@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7109_motion 다운로드</title>
-<meta name="description" content="Windows, Linux, macOS용 모션 그래픽·영상 편집기 7109_motion">
+<meta name="description" content="Windows, Linux, macOS, Android용 모션 그래픽·영상 편집기 7109_motion">
 <style>
 :root {
   --concrete:#c7c9c2; --plate:#e6e7e1; --ink:#15171a; --soft:#474c52;
@@ -30,7 +30,7 @@ h1 { font-family:var(--display); font-stretch:condensed; font-weight:700; font-s
   line-height:.9; margin:0; letter-spacing:-.01em; white-space:nowrap; }
 .hero p { margin:18px 0 0; font-size:1.15rem; max-width:34ch; }
 .get { justify-self:stretch; }
-.os { display:grid; grid-template-columns:repeat(3,1fr); border:2px solid var(--ink); margin-bottom:12px; background:var(--plate); }
+.os { display:grid; grid-template-columns:repeat(4,1fr); border:2px solid var(--ink); margin-bottom:12px; background:var(--plate); }
 .os button { font:inherit; font-weight:700; font-size:.92rem; padding:9px 2px; background:none; border:0; border-left:2px solid var(--ink); color:var(--ink); cursor:pointer; }
 .os button:first-child { border-left:0; }
 .os button[aria-selected="true"] { background:var(--ink); color:var(--signal); }
@@ -98,13 +98,14 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   <header class="hero">
     <div>
       <h1>7109_motion</h1>
-      <p>키프레임으로 움직임을 조립하는 모션 그래픽·영상 편집기. Windows, Linux, macOS에서 씁니다.</p>
+      <p>키프레임으로 움직임을 조립하는 모션 그래픽·영상 편집기. Windows, Linux, macOS, Android에서 씁니다.</p>
     </div>
     <div class="get">
       <div class="os" role="tablist" aria-label="운영체제">
         <button type="button" role="tab" data-os="win" aria-selected="true">Windows</button>
         <button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button>
         <button type="button" role="tab" data-os="mac" aria-selected="false">macOS</button>
+        <button type="button" role="tab" data-os="android" aria-selected="false">Android</button>
       </div>
       <a class="button" id="get" href="download/7109_motion-Setup.exe" download>Windows용 내려받기</a>
       <dl class="spec">
@@ -158,6 +159,11 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     <li>Apple 공증이 없어 처음 실행은 차단됩니다. 창을 닫습니다.</li>
     <li>시스템 설정 → 개인정보 보호 및 보안에서 "그래도 열기"를 누릅니다.</li>
   </ol>
+  <ol class="steps" data-for="android" hidden>
+    <li>휴대폰에서 .apk를 내려받아 누릅니다.</li>
+    <li>"출처를 알 수 없는 앱 설치"를 이 브라우저에 허용합니다.</li>
+    <li>Play 프로텍트 경고가 뜨면, 이 페이지에서 받은 파일인지 확인한 뒤 설치합니다.</li>
+  </ol>
   <div class="hash">
     <span>SHA-256</span>
     <code id="sha">6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d</code>
@@ -166,8 +172,8 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
 
   <h2>알아 둘 것</h2>
   <ul class="notes">
-    <li>Android판은 준비 중입니다.</li>
-    <li>Linux, macOS판은 자동 테스트로만 확인했습니다.</li>
+    <li>Android판은 터치 화면이 따로 있고 기능이 적습니다. 그래프 에디터, 마스크와 펜, 부모 연결, 3D·카메라·조명, 플러그인, AI 어시스턴트가 없습니다.</li>
+    <li>Linux, macOS, Android판은 자동 테스트로만 확인했습니다.</li>
     <li>초기 버전이라 오류가 있을 수 있습니다. 중요한 작업은 따로 저장해 두세요.</li>
     <li>내보낸 영상·GIF·PNG에는 오른쪽 아래에 작게 "7109 motion"이 들어갑니다. 설정에서 끌 수 있습니다.</li>
     <li>AI 어시스턴트를 쓰면 입력한 내용, 레이어 이름과 글자가 선택한 API 제공자에게 전송되며 요금이 청구될 수 있습니다.</li>
@@ -220,7 +226,8 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   const builds = {
     win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d'},
     linux: {name:'Linux', file:'7109-motion_0.18.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'67 MB', sha:'00d269f3961cf68d6b29a1b22c6f97867836c0e1d91baec9347a4e63c7fa7fe3'},
-    mac: {name:'macOS', file:'7109_motion-0.18.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'c999b759ffc69d65608f331d3ae83a9692ab102bbf1e1b486980d1423febfa3d'}
+    mac: {name:'macOS', file:'7109_motion-0.18.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'c999b759ffc69d65608f331d3ae83a9692ab102bbf1e1b486980d1423febfa3d'},
+    android: {name:'Android', file:'7109_motion-arm64-v8a.apk', req:'8.0 이상 (arm64)', size:'29 MB', sha:'e3a41bb2c3ca107c560d5e9c755f9f7899342900ee3b6aec0aa5d74a284d6466'}
   };
   function choose(os) {
     const b = builds[os];
@@ -232,7 +239,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   }
   document.querySelectorAll('.os button').forEach(t => t.onclick = () => choose(t.dataset.os));
   const ua = navigator.userAgent;
-  choose(/Android/.test(ua) ? 'win' : /Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : 'win');
+  choose(/Android/.test(ua) ? 'android' : /Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : 'win');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { time.value = 40; draw(); }
   else { draw(); start(); }
 })();
