@@ -109,7 +109,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
       </div>
       <a class="button" id="get" href="download/7109_motion-Setup.exe" download>Windows용 내려받기</a>
       <dl class="spec">
-        <div><dt>버전</dt><dd>v0.18.0</dd></div>
+        <div><dt>버전</dt><dd>v0.19.0</dd></div>
         <div><dt>크기</dt><dd id="size">77 MB</dd></div>
         <div><dt>지원</dt><dd id="req">10, 11 (64비트)</dd></div>
       </dl>
@@ -151,7 +151,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   </ol>
   <ol class="steps" data-for="linux" hidden>
     <li>파일을 받은 폴더에서 터미널을 엽니다.</li>
-    <li><code>sudo apt install ./7109-motion_0.18.0_amd64.deb</code>를 실행합니다.</li>
+    <li><code>sudo apt install ./7109-motion_0.19.0_amd64.deb</code>를 실행합니다.</li>
     <li>앱 목록의 7109_motion 또는 <code>7109_motion</code> 명령으로 실행합니다.</li>
   </ol>
   <ol class="steps" data-for="mac" hidden>
@@ -166,12 +166,14 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   </ol>
   <div class="hash">
     <span>SHA-256</span>
-    <code id="sha">6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d</code>
+    <code id="sha">1339e9103696523e42e4f5951595236d25c4d68f1d1c82893a692c9b2e8a5b89</code>
     <button type="button" id="copy">복사</button>
   </div>
 
   <h2>알아 둘 것</h2>
   <ul class="notes">
+    <li>0.19.0: <code>.7109pack</code> 파일로 PC와 휴대폰 사이에 프로젝트를 옮깁니다. Android판에 가속 곡선, 자석 정렬, 크기·회전 손잡이가 생겼습니다.</li>
+    <li>일부 안드로이드 휴대폰에서 아래쪽 글자가 안 보이는 문제를 확인하고 있습니다.</li>
     <li>Android판은 터치 화면이 따로 있고 기능이 적습니다. 그래프 에디터, 마스크와 펜, 부모 연결, 3D·카메라·조명, 플러그인, AI 어시스턴트가 없습니다.</li>
     <li>Linux, macOS, Android판은 자동 테스트로만 확인했습니다.</li>
     <li>초기 버전이라 오류가 있을 수 있습니다. 중요한 작업은 따로 저장해 두세요.</li>
@@ -224,10 +226,10 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     catch { getSelection().selectAllChildren($('sha')); }
   };
   const builds = {
-    win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'6cb3325356f3aecff7b39954eb1e400ff21ee46d2b83e450ecac829bd99ccd1d'},
-    linux: {name:'Linux', file:'7109-motion_0.18.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'67 MB', sha:'00d269f3961cf68d6b29a1b22c6f97867836c0e1d91baec9347a4e63c7fa7fe3'},
-    mac: {name:'macOS', file:'7109_motion-0.18.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'c999b759ffc69d65608f331d3ae83a9692ab102bbf1e1b486980d1423febfa3d'},
-    android: {name:'Android', file:'7109_motion-arm64-v8a.apk', req:'8.0 이상 (arm64)', size:'29 MB', sha:'e3a41bb2c3ca107c560d5e9c755f9f7899342900ee3b6aec0aa5d74a284d6466'}
+    win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'1339e9103696523e42e4f5951595236d25c4d68f1d1c82893a692c9b2e8a5b89'},
+    linux: {name:'Linux', file:'7109-motion_0.19.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'67 MB', sha:'22ef0111086123b3c1fa32a957489f7b1224f9c08c51f0e530f3188f4150d7c2'},
+    mac: {name:'macOS', file:'7109_motion-0.19.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'3248b902bfab6562de5c9c0737a456bf701c01ee40ff78c6e665e287cd8d7af7'},
+    android: {name:'Android', file:'7109_motion-arm64-v8a.apk', req:'8.0 이상 (arm64)', size:'29 MB', sha:'4ba744ce39c4da7ef21ee4778e4e126fc32615e335a6dedf89797c6a0b50a47c'}
   };
   function choose(os) {
     const b = builds[os];
