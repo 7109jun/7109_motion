@@ -109,7 +109,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
       </div>
       <a class="button" id="get" href="download/7109_motion-Setup.exe" download>Windows용 내려받기</a>
       <dl class="spec">
-        <div><dt>버전</dt><dd>v0.19.0</dd></div>
+        <div><dt>버전</dt><dd>v0.20.0</dd></div>
         <div><dt>크기</dt><dd id="size">77 MB</dd></div>
         <div><dt>지원</dt><dd id="req">10, 11 (64비트)</dd></div>
       </dl>
@@ -140,7 +140,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     <div><dt>그리기와 공간</dt><dd>벡터 도형과 펜 툴, 마스크, 그라디언트, 트랙 매트, 3D 레이어, 2D·3D 카메라, 조명과 그림자, 모션 블러</dd></div>
     <div><dt>효과와 확장</dt><dd>내장 효과 150개, C/C++ 플러그인, 효과 스크립트, Python·JavaScript·Lua·Java·GDScript 플러그인</dd></div>
     <div><dt>가져오고 내보내기</dt><dd>영상·이미지·오디오·SRT·SVG 가져오기, 프레임 보간, 동영상·투명 배경 영상·GIF 내보내기</dd></div>
-    <div><dt>작업 도구</dt><dd>명령 검색(Ctrl+P), 타임라인 폴더와 라벨 색, 자동 저장과 복구, AI 어시스턴트(본인의 Claude 또는 OpenAI 호환 API 키 필요), 한국어와 영어 화면</dd></div>
+    <div><dt>작업 도구</dt><dd>명령 검색(Ctrl+P), 타임라인 폴더와 라벨 색, 자동 저장과 복구, MCP 서버(PC), AI 어시스턴트(본인의 Claude 또는 OpenAI 호환 API 키 필요), 한국어와 영어 화면</dd></div>
   </dl>
 
   <h2 id="installTitle">Windows 설치</h2>
@@ -151,7 +151,7 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   </ol>
   <ol class="steps" data-for="linux" hidden>
     <li>파일을 받은 폴더에서 터미널을 엽니다.</li>
-    <li><code>sudo apt install ./7109-motion_0.19.0_amd64.deb</code>를 실행합니다.</li>
+    <li><code>sudo apt install ./7109-motion_0.20.0_amd64.deb</code>를 실행합니다.</li>
     <li>앱 목록의 7109_motion 또는 <code>7109_motion</code> 명령으로 실행합니다.</li>
   </ol>
   <ol class="steps" data-for="mac" hidden>
@@ -166,14 +166,15 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
   </ol>
   <div class="hash">
     <span>SHA-256</span>
-    <code id="sha">1339e9103696523e42e4f5951595236d25c4d68f1d1c82893a692c9b2e8a5b89</code>
+    <code id="sha">ec54e60fa97c3a07e56d867bf91b90f0962f711da96aa12a73470d2437534ddd</code>
     <button type="button" id="copy">복사</button>
   </div>
 
   <h2>알아 둘 것</h2>
   <ul class="notes">
-    <li>0.19.0: <code>.7109pack</code> 파일로 PC와 휴대폰 사이에 프로젝트를 옮깁니다. Android판에 가속 곡선, 자석 정렬, 크기·회전 손잡이가 생겼습니다.</li>
-    <li>일부 안드로이드 휴대폰에서 아래쪽 글자가 안 보이는 문제를 확인하고 있습니다.</li>
+    <li>0.20.0: AI 프로그램을 연결하는 MCP 서버(<code>7109_motion-mcp</code>, Windows·Linux)가 들어갔습니다. Android판은 영상 길이·배경색·음량을 바꾸고 프로젝트 이름 변경과 삭제를 할 수 있습니다.</li>
+    <li>MCP 서버에 연결한 AI는 내 계정이 읽을 수 있는 파일을 열 수 있습니다. 믿는 프로그램에만 등록하세요.</li>
+    <li>일부 안드로이드 휴대폰에서 아래쪽 글자가 안 보인다는 문제는 0.20.0에서 흰 레이어 이름을 고쳤습니다. 다른 곳에서도 안 보이면 알려 주세요.</li>
     <li>Android판은 터치 화면이 따로 있고 기능이 적습니다. 그래프 에디터, 마스크와 펜, 부모 연결, 3D·카메라·조명, 플러그인, AI 어시스턴트가 없습니다.</li>
     <li>Linux, macOS, Android판은 자동 테스트로만 확인했습니다.</li>
     <li>초기 버전이라 오류가 있을 수 있습니다. 중요한 작업은 따로 저장해 두세요.</li>
@@ -226,10 +227,10 @@ footer { margin-top:56px; border-top:3px solid var(--ink); padding-top:16px; fon
     catch { getSelection().selectAllChildren($('sha')); }
   };
   const builds = {
-    win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'1339e9103696523e42e4f5951595236d25c4d68f1d1c82893a692c9b2e8a5b89'},
-    linux: {name:'Linux', file:'7109-motion_0.19.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'67 MB', sha:'22ef0111086123b3c1fa32a957489f7b1224f9c08c51f0e530f3188f4150d7c2'},
-    mac: {name:'macOS', file:'7109_motion-0.19.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'3248b902bfab6562de5c9c0737a456bf701c01ee40ff78c6e665e287cd8d7af7'},
-    android: {name:'Android', file:'7109_motion-arm64-v8a.apk', req:'8.0 이상 (arm64)', size:'29 MB', sha:'4ba744ce39c4da7ef21ee4778e4e126fc32615e335a6dedf89797c6a0b50a47c'}
+    win: {name:'Windows', file:'7109_motion-Setup.exe', req:'10, 11 (64비트)', size:'77 MB', sha:'ec54e60fa97c3a07e56d867bf91b90f0962f711da96aa12a73470d2437534ddd'},
+    linux: {name:'Linux', file:'7109-motion_0.20.0_amd64.deb', req:'Debian 12+, Ubuntu 22.04+ (amd64)', size:'68 MB', sha:'9ab2e40ca04eeb5081a69311036444a9d043f47e3f2f0ef8c65bc12b9ddfabe7'},
+    mac: {name:'macOS', file:'7109_motion-0.20.0-macos-arm64.dmg', req:'13 이상, Apple Silicon', size:'35 MB', sha:'d9ca717a9062d4a56256913617fcafa1e550924cd1deee9f4eaebd953f0891b8'},
+    android: {name:'Android', file:'7109_motion-arm64-v8a.apk', req:'8.0 이상 (arm64)', size:'29 MB', sha:'228a05300686ba1000564ff640287f2fe3a58547171200be805b98b00714fd68'}
   };
   function choose(os) {
     const b = builds[os];
